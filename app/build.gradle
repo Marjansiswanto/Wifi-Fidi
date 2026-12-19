@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'id.fidi.wifiscanner'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'id.fidi.wifiscanner'
+        minSdk 26
+        targetSdk 35
+        versionCode 7
+        versionName '5.1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
