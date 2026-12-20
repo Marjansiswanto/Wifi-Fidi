@@ -1,16 +1,38 @@
 plugins {
     id 'com.android.application'
 }
+
 android {
     namespace 'id.fidi.wifiscanner'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'id.fidi.wifiscanner'
         minSdk 26
-        targetSdk 35
-        versionCode 7
-        versionName '5.1.0'
+        targetSdk 36
+        versionCode 8
+        versionName '5.2.0'
+    }
+
+    signingConfigs {
+        release {
+            // Injected only by CI from GitHub Actions secrets; never commit keystore/passwords.
+            def ksPath = System.getenv('KEYSTORE_PATH')
+            storeFile ksPath ? file(ksPath) : file('release.jks')
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
+            keyAlias System.getenv('KEY_ALIAS') ?: 'fidi-wifiscanner'
+            keyPassword System.getenv('KEY_PASSWORD') ?: ''
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
     }
 
     compileOptions {
