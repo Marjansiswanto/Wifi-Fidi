@@ -1,0 +1,68 @@
+{
+  "project": "FIDI-SCIE WiFi Radar Map",
+  "baseline": "5.0.1 verified source",
+  "release_version": "5.2.0",
+  "version_code": 8,
+  "application_id": "id.fidi.wifiscanner",
+  "compile_sdk": 36,
+  "target_sdk": 36,
+  "min_sdk": 26,
+  "java": 17,
+  "agp": "8.9.1",
+  "gradle": "8.11.1",
+  "source_code_modified": false,
+  "build_configuration_modified": true,
+  "workflow_added": true,
+  "files": [
+    {
+      "path": "Android-WiFi-Scanner-v2/.github/workflows/build-apk.yml",
+      "size_bytes": 2840,
+      "sha256": "ff810145046ad881f066287911648448d3f8c8e1a68851c8b131d4c9834ea500"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/.github/workflows/release-play.yml",
+      "size_bytes": 5399,
+      "sha256": "516b90479b88fc7be6caca1233cc8b0d2cc7242fc723e55a3fa28221d74f88fa"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/README.md",
+      "size_bytes": 2601,
+      "sha256": "1610484748a51d7540255ec9e78b5e27ad079e7b64eda1c8025263cd646d0667"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/app/build.gradle",
+      "size_bytes": 1061,
+      "sha256": "2826b9d829657cf1bc963e819dc3be57499e3f2e09c6a409d7a5f563cfc46047"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/app/src/main/AndroidManifest.xml",
+      "size_bytes": 1161,
+      "sha256": "d3756c5d6fa7097b9e56a0967064dee9e24d653d5b9fd8929791513ef7e59869"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/app/src/main/assets/map.html",
+      "size_bytes": 6749,
+      "sha256": "eb2def1517cdb11103da74028f6317f511a461cbab1e75a7cdb8a8e8e9f81bda"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/app/src/main/java/id/fidi/wifiscanner/MainActivity.java",
+      "size_bytes": 15984,
+      "sha256": "3d431accac5963f84875296177dad8ee7b544dc56978a713a314e17c32bc54ea"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/build.gradle",
+      "size_bytes": 73,
+      "sha256": "49fdb2fdabc12901803de80ae5aec52cdd90673f175e66fe17d280893187f2f7"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/gradle.properties",
+      "size_bytes": 76,
+      "sha256": "4d4c82226865844bdc85391d907a383da4a35d3a3f5348985d5ec3997ab932fe"
+    },
+    {
+      "path": "Android-WiFi-Scanner-v2/settings.gradle",
+      "size_bytes": 341,
+      "sha256": "9a001d4f0e2064cfbb981deeb5d5dbdc01d26f9834f11fa555e970f486e70449"
+    }
+  ]
+}

@@ -1,33 +1,35 @@
-# FIDI-SCIE WiFi Radar Map v5.1.0
+# FIDI-SCIE WiFi Radar Map — v5.2.0 (Android API 36)
 
-Android Wi-Fi observation prototype using the device's `WifiManager.getScanResults()` data.
+## Baseline and release identity
+- Baseline source: v5.0.1 verified source archive; original application code and manifest permissions retained.
+- Application ID: `id.fidi.wifiscanner` (unchanged; update-compatible identity).
+- `versionCode`: 8; `versionName`: 5.2.0.
+- `minSdk`: 26; `compileSdk`: 36; `targetSdk`: 36.
+- Java: 17; Android Gradle Plugin: 8.9.1; Gradle: 8.11.1.
 
-## Changes in v5.1.0
-
-1. **Radar view:** a local canvas plots one visual point per detected BSSID. Point layout is deliberately non-geographic; it does not encode bearing, range, or transmitter coordinates. Color/intensity represents RSSI only.
-2. **GNSS provenance:** the observation record includes location provider, latitude/longitude of the observing device, reported accuracy, fix timestamp, and fix age. A network provider is explicitly labeled as network location, not GNSS.
-3. **SQLite history:** each scan request/result is stored as a `scan_batches` row, with AP observations linked through `batch_id`. The UI and WebView can read the latest 50 batches. Existing v5.0.1 observation rows are retained; they are not retroactively converted into scan batches.
-4. **WebView bridge:** JavaScript can request a scan, request current data, and request SQLite history through the Android bridge. Android sends scan data, location metadata, and batch status back to JavaScript.
-5. CSV now includes observation-device location provenance and location-fix age/time.
-
-## Scientific data rules
-
-- AP records originate from Android Wi-Fi scan results. `EXTRA_RESULTS_UPDATED` is recorded as a batch status, not treated as proof that each radio result is fresh. Per-result `ScanResult.timestamp` age is retained.
-- Android may throttle scans or return cached results. The application labels uncertain/cached results and does not manufacture AP records.
-- Device GNSS coordinates are the observer position at observation time. They are **not** AP transmitter coordinates.
-- Radar point positions are a visual index layout only, not a spatial estimate.
-- Wi-Fi RSSI is not converted to physical distance or direction.
+## Permission audit notes
+The baseline uses `WifiManager.startScan()` and `WifiManager.getScanResults()`, location permission checks, and a foreground user-initiated scan flow. The manifest retains `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` because the current source requests scans and supports fine/approximate phone location. It does not declare background location or a background scan service. `NEARBY_WIFI_DEVICES` was not added because the implemented scan-results path continues to require location permission and the code does not use nearby-device connection APIs. Reassess against actual behavior and Play policy before submission.
 
 ## Build
+GitHub Actions workflow: `.github/workflows/release-play.yml`.
+- Always builds and verifies a debug APK.
+- Builds a signed release AAB only when all four signing secrets exist.
+- Uses Android SDK Platform 36 / Build Tools 36.0.0.
+- Checks package ID and version in APK; checks AAB ZIP integrity and JAR signature.
 
-Run the GitHub Actions workflow `Build FIDI-SCIE WiFi Radar Map APK` or build from the repository root with Android SDK 35, JDK 17, and Gradle 8.9:
+## Required GitHub Actions secrets for signed AAB
+Create repository Actions secrets (do not commit these):
+- `KEYSTORE_BASE64`: base64 text of the corrected JKS file.
+- `KEYSTORE_PASSWORD`: keystore password.
+- `KEY_ALIAS`: `fidi-wifiscanner`.
+- `KEY_PASSWORD`: private-key password (same as store password if Enter was used at the key password prompt).
 
+Create base64 on Termux without printing it into chat or a public log:
 ```bash
-gradle --no-daemon clean assembleDebug
+cd ~/fidi-signing
+base64 -w 0 fidi-wifiscanner-release-corrected.jks > fidi-wifiscanner-release.b64
 ```
+Copy the contents securely into GitHub secret `KEYSTORE_BASE64`; do not upload the `.jks` or `.b64` file to the repository. Remove the temporary `.b64` file after securely storing the secret, and retain encrypted offline backups of the JKS and credentials.
 
-Expected debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Validation status
-
-This source package has not been built or installed in this environment because an Android SDK/Gradle installation is unavailable here. The GitHub Actions workflow must complete successfully, then the APK must be installed and tested on a physical Android device. A successful ZIP integrity check is not an APK build or installation test.
+## Important status
+This archive contains the upgraded source and CI workflow. It is not itself a compiled APK or AAB. A successful GitHub Actions run is still required; install-test the APK on a physical device and validate the AAB before Play Console upload. Google Play App Signing setup is separate from the upload keystore used by this workflow.
